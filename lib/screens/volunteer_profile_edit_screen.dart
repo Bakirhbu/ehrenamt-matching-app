@@ -48,7 +48,7 @@ class _VolunteerProfileEditScreenState extends State<VolunteerProfileEditScreen>
 
         final data = snap.data!.data() ?? {};
 
-        // Nur 1x initial aus Firestore in die Checkboxen laden
+        // Einmal initialisieren
         if (!_loadedOnce) {
           _loadedOnce = true;
 
@@ -73,23 +73,19 @@ class _VolunteerProfileEditScreenState extends State<VolunteerProfileEditScreen>
             padding: const EdgeInsets.all(16),
             children: [
               const Text("Skills", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-              ...skills.map(
-                    (s) => CheckboxListTile(
-                  title: Text(s),
-                  value: selectedSkills.contains(s),
-                  onChanged: (v) => setState(() => v! ? selectedSkills.add(s) : selectedSkills.remove(s)),
-                ),
-              ),
+              ...skills.map((s) => CheckboxListTile(
+                title: Text(s),
+                value: selectedSkills.contains(s),
+                onChanged: (v) => setState(() => v! ? selectedSkills.add(s) : selectedSkills.remove(s)),
+              )),
 
               const SizedBox(height: 10),
               const Text("Interessen", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-              ...interests.map(
-                    (i) => CheckboxListTile(
-                  title: Text(i),
-                  value: selectedInterests.contains(i),
-                  onChanged: (v) => setState(() => v! ? selectedInterests.add(i) : selectedInterests.remove(i)),
-                ),
-              ),
+              ...interests.map((i) => CheckboxListTile(
+                title: Text(i),
+                value: selectedInterests.contains(i),
+                onChanged: (v) => setState(() => v! ? selectedInterests.add(i) : selectedInterests.remove(i)),
+              )),
 
               const SizedBox(height: 10),
               TextField(
@@ -99,13 +95,11 @@ class _VolunteerProfileEditScreenState extends State<VolunteerProfileEditScreen>
 
               const SizedBox(height: 10),
               const Text("Tage", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-              ...days.map(
-                    (d) => CheckboxListTile(
-                  title: Text(d),
-                  value: selectedDays.contains(d),
-                  onChanged: (v) => setState(() => v! ? selectedDays.add(d) : selectedDays.remove(d)),
-                ),
-              ),
+              ...days.map((d) => CheckboxListTile(
+                title: Text(d),
+                value: selectedDays.contains(d),
+                onChanged: (v) => setState(() => v! ? selectedDays.add(d) : selectedDays.remove(d)),
+              )),
               Text("Ausgewählt: ${daysAsString()}"),
 
               const SizedBox(height: 16),
@@ -137,7 +131,6 @@ class _VolunteerProfileEditScreenState extends State<VolunteerProfileEditScreen>
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text("Profil gespeichert ✅")),
                   );
-
                   Navigator.pop(context);
                 },
                 child: const Text("Speichern"),
