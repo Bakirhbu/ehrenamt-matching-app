@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1050502468304",
+    "project_id": "ehrenamt-app",
+    "storage_bucket": "ehrenamt-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1050502468304:android:cc5ea773ddd568d5f984d5",
+        "android_client_info": {
+          "package_name": "com.example.ehrenamt_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD8J-UYe52CwK2ZhX7ZcPHn-m4nKz_hy1E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
